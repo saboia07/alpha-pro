@@ -8,25 +8,9 @@
   <meta name="apple-mobile-web-app-title" content="Alpha Pro" />
   <meta name="theme-color" content="#0D1117" id="meta-theme-color" />
   <title>Alpha Pro</title>
-  <link id="app-icon" rel="apple-touch-icon" href="" />
-  <script>
-    (function() {
-      const c = document.createElement('canvas');
-      c.width = 512; c.height = 512;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#0D1117';
-      ctx.fillRect(0, 0, 512, 512);
-      ctx.strokeStyle = '#00E676';
-      ctx.lineWidth = 22;
-      ctx.strokeRect(36, 36, 440, 440);
-      ctx.fillStyle = '#00E676';
-      ctx.font = 'bold 230px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('α', 256, 260);
-      document.getElementById('app-icon').href = c.toDataURL('image/png');
-    })();
-  </script>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
   <style>
     :root {
       --bg: #F3F5F8;
@@ -711,7 +695,6 @@
   </nav>
 
   <script>
-    // Modos de tema: 'auto' (segue o sistema operacional), 'light' (CLARO) ou 'dark' (DARK)
     let themeMode = 'auto';
     const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -742,7 +725,6 @@
       applyTheme();
     }
 
-    // Atualiza automaticamente se o tema do Android/Windows mudar com o app aberto
     if (systemDarkQuery.addEventListener) {
       systemDarkQuery.addEventListener('change', () => {
         if (themeMode === 'auto') applyTheme();
@@ -1121,6 +1103,10 @@
     }
 
     window.addEventListener('resize', drawAllCharts);
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
 
     applyTheme();
     runMartingale();
