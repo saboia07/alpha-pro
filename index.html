@@ -29,6 +29,24 @@
   </script>
   <style>
     :root {
+      --bg: #F3F5F8;
+      --surface: #FFFFFF;
+      --surface-soft: #E9EEF4;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --border: #CBD5E1;
+      --primary: #059669;
+      --primary-text: #FFFFFF;
+      --primary-soft: rgba(5, 150, 105, 0.12);
+      --secondary: #0284C7;
+      --secondary-soft: rgba(2, 132, 199, 0.12);
+      --warn: #D97706;
+      --danger: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --radius: 14px;
+    }
+
+    body.dark {
       --bg: #0D1117;
       --surface: #161B22;
       --surface-soft: #21262D;
@@ -43,24 +61,6 @@
       --warn: #F59E0B;
       --danger: #F85149;
       --danger-soft: rgba(248, 81, 73, 0.15);
-      --radius: 14px;
-    }
-
-    body.matrix {
-      --bg: #030A04;
-      --surface: #08140A;
-      --surface-soft: #0F2413;
-      --text: #4AF626;
-      --text-muted: #299914;
-      --border: #1A4D22;
-      --primary: #4AF626;
-      --primary-text: #020803;
-      --primary-soft: rgba(74, 246, 38, 0.16);
-      --secondary: #00E5FF;
-      --secondary-soft: rgba(0, 229, 255, 0.14);
-      --warn: #D4FF00;
-      --danger: #FF3B30;
-      --danger-soft: rgba(255, 59, 48, 0.18);
     }
 
     * {
@@ -448,7 +448,7 @@
           <div class="subtitle">Simulador Quant & Banca</div>
         </div>
       </div>
-      <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">TEMA: DARK</button>
+      <button class="theme-btn" id="theme-toggle" onclick="cycleTheme()">TEMA: AUTO</button>
     </header>
 
     <!-- ABA 1: MARTINGALE -->
@@ -711,7 +711,10 @@
   </nav>
 
   <script>
-    let isMatrix = false;
+    // Modos de tema: 'auto' (segue o sistema operacional), 'light' (CLARO) ou 'dark' (DARK)
+    let themeMode = 'auto';
+    const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
     let mgMode = 'direct';
     let simMode = 'bank';
 
@@ -719,12 +722,35 @@
     let lastMgBank = 50;
     let lastGrowthData = { labels: [], seriesA: [], seriesB: [], mode: 'bank' };
 
-    function toggleTheme() {
-      isMatrix = !isMatrix;
-      document.body.classList.toggle('matrix', isMatrix);
-      document.getElementById('theme-toggle').textContent = isMatrix ? 'TEMA: MATRIX' : 'TEMA: DARK';
-      document.getElementById('meta-theme-color').setAttribute('content', isMatrix ? '#030A04' : '#0D1117');
+    function applyTheme() {
+      const isDark = themeMode === 'auto' ? systemDarkQuery.matches : (themeMode === 'dark');
+      document.body.classList.toggle('dark', isDark);
+
+      const labelMap = {
+        auto: isDark ? 'AUTO (DARK)' : 'AUTO (CLARO)',
+        light: 'TEMA: CLARO',
+        dark: 'TEMA: DARK'
+      };
+      document.getElementById('theme-toggle').textContent = labelMap[themeMode];
+      document.getElementById('meta-theme-color').setAttribute('content', isDark ? '#0D1117' : '#F3F5F8');
       drawAllCharts();
+    }
+
+    function cycleTheme() {
+      const order = ['auto', 'light', 'dark'];
+      themeMode = order[(order.indexOf(themeMode) + 1) % order.length];
+      applyTheme();
+    }
+
+    // Atualiza automaticamente se o tema do Android/Windows mudar com o app aberto
+    if (systemDarkQuery.addEventListener) {
+      systemDarkQuery.addEventListener('change', () => {
+        if (themeMode === 'auto') applyTheme();
+      });
+    } else if (systemDarkQuery.addListener) {
+      systemDarkQuery.addListener(() => {
+        if (themeMode === 'auto') applyTheme();
+      });
     }
 
     function switchTab(tab) {
@@ -767,7 +793,6 @@
       return val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    // 1. CÁLCULO MARTINGALE EM PERCENTUAL (EX: 100.00% -> 2.0000x | 101.30% -> 2.0130x)
     function runMartingale() {
       const bank = Math.max(0.00000001, parseFloat(document.getElementById('mg-bank').value) || 0);
       const pctIncrease = Math.max(0, parseFloat(document.getElementById('mg-pct').value) || 0);
@@ -842,7 +867,6 @@
       `).join('');
     }
 
-    // 2A. SIMULADOR DE BANCA (LINEAR VS EXPONENCIAL)
     function runBankSim() {
       const initial = Math.max(0, parseFloat(document.getElementById('sb-initial').value) || 0);
       const days = Math.max(1, Math.min(365, parseInt(document.getElementById('sb-days').value, 10) || 30));
@@ -895,7 +919,6 @@
       lastGrowthData = { labels, seriesA: seriesExp, seriesB: seriesLin, mode: 'bank' };
     }
 
-    // 2B. SIMULADOR DE APORTES MENSAIS
     function runInvestSim() {
       const initial = Math.max(0, parseFloat(document.getElementById('si-initial').value) || 0);
       const monthly = Math.max(0, parseFloat(document.getElementById('si-monthly').value) || 0);
@@ -939,7 +962,6 @@
       lastGrowthData = { labels, seriesA: seriesTotal, seriesB: seriesInvested, mode: 'invest' };
     }
 
-    // 3. GRÁFICOS NATIVOS EM CANVAS
     function drawAllCharts() {
       drawGrowthChart();
       drawMartingaleChart();
@@ -1100,6 +1122,7 @@
 
     window.addEventListener('resize', drawAllCharts);
 
+    applyTheme();
     runMartingale();
     runBankSim();
   </script>
