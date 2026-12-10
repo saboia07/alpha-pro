@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Alpha Pro" />
+  <meta name="theme-color" content="#0D1117" id="meta-theme-color" />
+  <title>Alpha Pro</title>
+  <link id="app-icon" rel="apple-touch-icon" href="" />
+  <script>
+    (function() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0D1117';
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.strokeStyle = '#00E676';
+      ctx.lineWidth = 22;
+      ctx.strokeRect(36, 36, 440, 440);
+      ctx.fillStyle = '#00E676';
+      ctx.font = 'bold 230px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('α', 256, 260);
+      document.getElementById('app-icon').href = c.toDataURL('image/png');
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0D1117;
+      --surface: #161B22;
+      --surface-soft: #21262D;
+      --text: #F0F6FC;
+      --text-muted: #8B949E;
+      --border: #30363D;
+      --primary: #00E676;
+      --primary-text: #06130C;
+      --primary-soft: rgba(0, 230, 118, 0.14);
+      --secondary: #38BDF8;
+      --secondary-soft: rgba(56, 189, 248, 0.14);
+      --warn: #F59E0B;
+      --danger: #F85149;
+      --danger-soft: rgba(248, 81, 73, 0.15);
+      --radius: 14px;
+    }
+
+    body.matrix {
+      --bg: #030A04;
+      --surface: #08140A;
+      --surface-soft: #0F2413;
+      --text: #4AF626;
+      --text-muted: #299914;
+      --border: #1A4D22;
+      --primary: #4AF626;
+      --primary-text: #020803;
+      --primary-soft: rgba(74, 246, 38, 0.16);
+      --secondary: #00E5FF;
+      --secondary-soft: rgba(0, 229, 255, 0.14);
+      --warn: #D4FF00;
+      --danger: #FF3B30;
+      --danger-soft: rgba(255, 59, 48, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.45;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      padding-top: env(safe-area-inset-top);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 16px 14px 24px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 700;
+    }
+
+    .theme-btn {
+      width: auto;
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-blue {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    .badge-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    input, select {
+      width: 100%;
+      height: 46px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 0 12px;
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    button.btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.08s ease;
+    }
+
+    button.btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .segment-control {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      gap: 4px;
+    }
+
+    .segment-btn {
+      height: 38px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .segment-btn.active {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .kpi-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .text-green { color: var(--primary); }
+    .text-blue { color: var(--secondary); }
+    .text-warn { color: var(--warn); }
+    .text-danger { color: var(--danger); }
+
+    .table-wrap {
+      max-height: 340px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-weight: 800;
+      text-align: right;
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    th:first-child, td:first-child {
+      text-align: center;
+    }
+
+    td {
+      padding: 8px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    tr.rupture-row {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    canvas.chart-canvas {
+      width: 100%;
+      height: 240px;
+      display: block;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+      z-index: 100;
+    }
+
+    .nav-btn {
+      height: 54px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-btn span.icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-logo">α</div>
+        <div>
+          <h1>Alpha Pro</h1>
+          <div class="subtitle">Simulador Quant & Banca</div>
+        </div>
+      </div>
+      <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">TEMA: DARK</button>
+    </header>
+
+    <!-- ABA 1: MARTINGALE -->
+    <section id="tab-martingale" class="tab-view active">
+      <div class="segment-control">
+        <button class="segment-btn active" id="mg-mode-direct" onclick="setMgMode('direct')">Simulação Direta</button>
+        <button class="segment-btn" id="mg-mode-reverse" onclick="setMgMode('reverse')">Cálculo Reverso (Basebet)</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Parâmetros Martingale</span>
+          <span class="badge">8 Casas Decimais</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="mg-bank">Banca Total (U)</label>
+            <input type="number" id="mg-bank" step="any" value="50.00000000" oninput="runMartingale()" />
+          </div>
+
+          <div class="field" id="mg-base-field">
+            <label for="mg-base">Aposta Base (Basebet)</label>
+            <input type="number" id="mg-base" step="any" value="0.00000100" oninput="runMartingale()" />
+          </div>
+
+          <div class="field" id="mg-target-streak-field" style="display:none;">
+            <label for="mg-target-streak">Reds Seguidos Desejados</label>
+            <input type="number" id="mg-target-streak" step="1" min="1" max="100" value="25" oninput="runMartingale()" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field" style="margin-bottom:0;">
+            <label for="mg-mult">Multiplicador (On Loss)</label>
+            <input type="number" id="mg-mult" step="0.01" value="2.00" oninput="runMartingale()" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="mg-payout">Payout (x)</label>
+            <input type="number" id="mg-payout" step="0.01" value="2.00" oninput="runMartingale()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- KPIs Martingale -->
+      <div class="grid-3" style="margin-bottom: 14px;">
+        <div class="kpi-box">
+          <div class="kpi-label">Resistência</div>
+          <div class="kpi-value text-green" id="kpi-mg-streak">0 Reds</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label" id="kpi-mg-mid-label">Drawdown Máx</div>
+          <div class="kpi-value text-blue" id="kpi-mg-mid-val">0.00 U</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Sobrevivência</div>
+          <div class="kpi-value text-warn" id="kpi-mg-safe">0% Banca</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Progressão Degrau a Degrau</span>
+          <span class="badge badge-danger" id="mg-rupture-badge">Quebra no Loss -</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Loss</th>
+                <th>Aposta (U)</th>
+                <th>Acumulado (U)</th>
+                <th>Lucro se Win</th>
+              </tr>
+            </thead>
+            <tbody id="mg-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: SIMULADOR (LINEAR vs EXPONENCIAL & APORTES) -->
+    <section id="tab-simulador" class="tab-view">
+      <div class="segment-control">
+        <button class="segment-btn active" id="sim-mode-bank" onclick="setSimMode('bank')">Banca (Linear vs Exp.)</button>
+        <button class="segment-btn" id="sim-mode-invest" onclick="setSimMode('invest')">Aportes Mensais</button>
+      </div>
+
+      <!-- MODO BANCA: LINEAR VS EXPONENCIAL -->
+      <div id="sim-bank-panel">
+        <div class="card">
+          <div class="card-title">
+            <span>Crescimento de Banca</span>
+            <span class="badge">Diário</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="sb-initial">Banca Inicial (U)</label>
+              <input type="number" id="sb-initial" step="any" value="50" oninput="runBankSim()" />
+            </div>
+            <div class="field">
+              <label for="sb-days">Período (Dias)</label>
+              <input type="number" id="sb-days" step="1" min="1" max="365" value="30" oninput="runBankSim()" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field" style="margin-bottom:0;">
+              <label for="sb-rate">Meta Diária (%)</label>
+              <input type="number" id="sb-rate" step="0.1" value="2.5" oninput="runBankSim()" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="sb-reinvest">Reinvestir no Exp. (%)</label>
+              <input type="number" id="sb-reinvest" step="5" min="0" max="100" value="100" oninput="runBankSim()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 14px;">
+          <div class="kpi-box">
+            <div class="kpi-label">Final Linear (Mão Fixa)</div>
+            <div class="kpi-value text-blue" id="kpi-sb-linear">0.00 U</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:3px;" id="kpi-sb-linear-profit">+0.00 U lucro</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Final Exponencial (Composto)</div>
+            <div class="kpi-value text-green" id="kpi-sb-exp">0.00 U</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:3px;" id="kpi-sb-exp-profit">+0.00 U lucro</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Projeção Dia a Dia</span>
+            <span class="badge badge-blue" id="sb-diff-badge">Vantagem Exp: +0 U</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dia</th>
+                  <th>Meta Dia (Exp)</th>
+                  <th>Linear (U)</th>
+                  <th>Exponencial (U)</th>
+                </tr>
+              </thead>
+              <tbody id="sb-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODO INVESTIMENTOS / APORTES MENSAIS -->
+      <div id="sim-invest-panel" style="display:none;">
+        <div class="card">
+          <div class="card-title">
+            <span>Simulador de Aportes</span>
+            <span class="badge">Juros Compostos</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="si-initial">Valor Inicial</label>
+              <input type="number" id="si-initial" step="any" value="1000" oninput="runInvestSim()" />
+            </div>
+            <div class="field">
+              <label for="si-monthly">Aporte por Mês</label>
+              <input type="number" id="si-monthly" step="any" value="500" oninput="runInvestSim()" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field" style="margin-bottom:0;">
+              <label for="si-rate">Rendimento Mensal (%)</label>
+              <input type="number" id="si-rate" step="0.05" value="1.0" oninput="runInvestSim()" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="si-months">Prazo (Meses)</label>
+              <input type="number" id="si-months" step="1" min="1" max="360" value="24" oninput="runInvestSim()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 14px;">
+          <div class="kpi-box">
+            <div class="kpi-label">Total Guardado</div>
+            <div class="kpi-value text-blue" id="kpi-si-invested">0.00</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Lucro Juros</div>
+            <div class="kpi-value text-warn" id="kpi-si-interest">0.00</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Total Acumulado</div>
+            <div class="kpi-value text-green" id="kpi-si-total">0.00</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Evolução Mensal</span>
+            <span class="badge" id="si-years-badge">2.0 Anos</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mês</th>
+                  <th>Guardado</th>
+                  <th>Juros Mês</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="si-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: GRÁFICOS -->
+    <section id="tab-graficos" class="tab-view">
+      <div class="card">
+        <div class="card-title">
+          <span id="chart1-title">Curva: Exponencial vs. Linear</span>
+          <span class="badge" id="chart1-badge">Banca</span>
+        </div>
+        <canvas id="canvas-growth" class="chart-canvas"></canvas>
+        <div class="legend-row" id="chart1-legend">
+          <span><span class="legend-dot" style="background:var(--primary);"></span>Exponencial</span>
+          <span><span class="legend-dot" style="background:var(--secondary);"></span>Linear</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Curva de Risco Martingale</span>
+          <span class="badge badge-danger" id="chart2-badge">Drawdown</span>
+        </div>
+        <canvas id="canvas-martingale" class="chart-canvas"></canvas>
+        <div class="legend-row">
+          <span><span class="legend-dot" style="background:var(--warn);"></span>Acumulado (U)</span>
+          <span><span class="legend-dot" style="background:var(--danger);"></span>Limite da Banca</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- NAVEGAÇÃO INFERIOR -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="martingale" onclick="switchTab('martingale')">
+      <span class="icon">🎲</span>
+      <span>Martingale</span>
+    </button>
+    <button class="nav-btn" data-tab="simulador" onclick="switchTab('simulador')">
+      <span class="icon">📈</span>
+      <span>Simulador</span>
+    </button>
+    <button class="nav-btn" data-tab="graficos" onclick="switchTab('graficos')">
+      <span class="icon">📊</span>
+      <span>Gráficos</span>
+    </button>
+  </nav>
+
+  <script>
+    let isMatrix = false;
+    let mgMode = 'direct';
+    let simMode = 'bank';
+
+    let lastMgData = [];
+    let lastMgBank = 50;
+    let lastGrowthData = { labels: [], seriesA: [], seriesB: [], mode: 'bank' };
+
+    function toggleTheme() {
+      isMatrix = !isMatrix;
+      document.body.classList.toggle('matrix', isMatrix);
+      document.getElementById('theme-toggle').textContent = isMatrix ? 'TEMA: MATRIX' : 'TEMA: DARK';
+      document.getElementById('meta-theme-color').setAttribute('content', isMatrix ? '#030A04' : '#0D1117');
+      drawAllCharts();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.querySelector(`.nav-btn[data-tab="${tab}"]`).classList.add('active');
+      if (tab === 'graficos') {
+        setTimeout(drawAllCharts, 40);
+      }
+    }
+
+    function setMgMode(mode) {
+      mgMode = mode;
+      document.getElementById('mg-mode-direct').classList.toggle('active', mode === 'direct');
+      document.getElementById('mg-mode-reverse').classList.toggle('active', mode === 'reverse');
+      document.getElementById('mg-base-field').style.display = mode === 'direct' ? 'block' : 'none';
+      document.getElementById('mg-target-streak-field').style.display = mode === 'reverse' ? 'block' : 'none';
+      runMartingale();
+    }
+
+    function setSimMode(mode) {
+      simMode = mode;
+      document.getElementById('sim-mode-bank').classList.toggle('active', mode === 'bank');
+      document.getElementById('sim-mode-invest').classList.toggle('active', mode === 'invest');
+      document.getElementById('sim-bank-panel').style.display = mode === 'bank' ? 'block' : 'none';
+      document.getElementById('sim-invest-panel').style.display = mode === 'invest' ? 'block' : 'none';
+      if (mode === 'bank') runBankSim();
+      else runInvestSim();
+    }
+
+    function fmtCrypto(val) {
+      if (val === 0) return '0.00000000';
+      if (val < 1) return val.toFixed(8);
+      if (val < 100) return val.toFixed(4);
+      return val.toFixed(2);
+    }
+
+    function fmtMoney(val) {
+      return val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // 1. CÁLCULO MARTINGALE
+    function runMartingale() {
+      const bank = Math.max(0.00000001, parseFloat(document.getElementById('mg-bank').value) || 0);
+      const mult = Math.max(1.01, parseFloat(document.getElementById('mg-mult').value) || 2.0);
+      const payout = Math.max(1.01, parseFloat(document.getElementById('mg-payout').value) || 2.0);
+      let basebet = Math.max(0.00000001, parseFloat(document.getElementById('mg-base').value) || 0.00000001);
+
+      if (mgMode === 'reverse') {
+        const targetStreak = Math.max(1, parseInt(document.getElementById('mg-target-streak').value, 10) || 20);
+        // Soma PG: base * (mult^n - 1) / (mult - 1) <= bank
+        const factor = (Math.pow(mult, targetStreak) - 1) / (mult - 1);
+        basebet = bank / factor;
+        document.getElementById('kpi-mg-mid-label').textContent = 'Basebet Máx';
+        document.getElementById('kpi-mg-mid-val').textContent = fmtCrypto(basebet);
+      }
+
+      const rows = [];
+      let bet = basebet;
+      let acc = 0;
+      let maxSurvived = 0;
+      let ruptureStep = null;
+
+      for (let i = 1; i <= 80; i++) {
+        const nextAcc = acc + bet;
+        const winReturn = bet * payout;
+        const netProfit = winReturn - nextAcc;
+        const isRupture = nextAcc > bank;
+
+        rows.push({
+          step: i,
+          bet,
+          acc: nextAcc,
+          netProfit,
+          isRupture
+        });
+
+        if (!isRupture) {
+          maxSurvived = i;
+          acc = nextAcc;
+        } else {
+          if (!ruptureStep) ruptureStep = i;
+          break;
+        }
+        bet = bet * mult;
+      }
+
+      lastMgData = rows;
+      lastMgBank = bank;
+
+      document.getElementById('kpi-mg-streak').textContent = `${maxSurvived} Reds`;
+      if (mgMode === 'direct') {
+        document.getElementById('kpi-mg-mid-label').textContent = 'Drawdown Máx';
+        document.getElementById('kpi-mg-mid-val').textContent = `${fmtCrypto(acc)} U`;
+      }
+      const pctUsed = bank > 0 ? Math.min(100, (acc / bank) * 100) : 0;
+      document.getElementById('kpi-mg-safe').textContent = `${pctUsed.toFixed(1)}% Uso`;
+      document.getElementById('mg-rupture-badge').textContent = ruptureStep
+        ? `Quebra no Loss ${ruptureStep}`
+        : `Suporta +80 Reds`;
+
+      const tbody = document.getElementById('mg-table-body');
+      tbody.innerHTML = rows.map(r => `
+        <tr class="${r.isRupture ? 'rupture-row' : ''}">
+          <td>${r.step}L</td>
+          <td>${fmtCrypto(r.bet)}</td>
+          <td>${fmtCrypto(r.acc)}</td>
+          <td class="${r.netProfit >= 0 ? 'text-green' : 'text-danger'}">${r.netProfit >= 0 ? '+' : ''}${fmtCrypto(r.netProfit)}</td>
+        </tr>
+      `).join('');
+    }
+
+    // 2A. SIMULADOR DE BANCA (LINEAR VS EXPONENCIAL)
+    function runBankSim() {
+      const initial = Math.max(0, parseFloat(document.getElementById('sb-initial').value) || 0);
+      const days = Math.max(1, Math.min(365, parseInt(document.getElementById('sb-days').value, 10) || 30));
+      const ratePct = Math.max(0, parseFloat(document.getElementById('sb-rate').value) || 0);
+      const reinvestPct = Math.max(0, Math.min(100, parseFloat(document.getElementById('sb-reinvest').value) || 100)) / 100;
+
+      const dailyRate = ratePct / 100;
+      const fixedDailyGoal = initial * dailyRate;
+
+      let linearTotal = initial;
+      let expBank = initial;
+      let expCofre = 0;
+
+      const labels = ['0'];
+      const seriesExp = [initial];
+      const seriesLin = [initial];
+      let html = '';
+
+      for (let d = 1; d <= days; d++) {
+        linearTotal += fixedDailyGoal;
+        const dayProfitExp = expBank * dailyRate;
+        const keptInBank = dayProfitExp * reinvestPct;
+        const sentToCofre = dayProfitExp * (1 - reinvestPct);
+        expBank += keptInBank;
+        expCofre += sentToCofre;
+        const expTotal = expBank + expCofre;
+
+        labels.push(String(d));
+        seriesExp.push(expTotal);
+        seriesLin.push(linearTotal);
+
+        html += `
+          <tr>
+            <td>${d}d</td>
+            <td class="text-green">+${fmtMoney(dayProfitExp)}</td>
+            <td class="text-blue">${fmtMoney(linearTotal)}</td>
+            <td class="text-green">${fmtMoney(expTotal)}</td>
+          </tr>
+        `;
+      }
+
+      const finalExp = expBank + expCofre;
+      document.getElementById('kpi-sb-linear').textContent = `${fmtMoney(linearTotal)} U`;
+      document.getElementById('kpi-sb-linear-profit').textContent = `+${fmtMoney(linearTotal - initial)} U lucro`;
+      document.getElementById('kpi-sb-exp').textContent = `${fmtMoney(finalExp)} U`;
+      document.getElementById('kpi-sb-exp-profit').textContent = `+${fmtMoney(finalExp - initial)} U lucro`;
+      document.getElementById('sb-diff-badge').textContent = `Vantagem Exp: +${fmtMoney(finalExp - linearTotal)} U`;
+      document.getElementById('sb-table-body').innerHTML = html;
+
+      lastGrowthData = { labels, seriesA: seriesExp, seriesB: seriesLin, mode: 'bank' };
+    }
+
+    // 2B. SIMULADOR DE APORTES MENSAIS
+    function runInvestSim() {
+      const initial = Math.max(0, parseFloat(document.getElementById('si-initial').value) || 0);
+      const monthly = Math.max(0, parseFloat(document.getElementById('si-monthly').value) || 0);
+      const ratePct = Math.max(0, parseFloat(document.getElementById('si-rate').value) || 0);
+      const months = Math.max(1, Math.min(360, parseInt(document.getElementById('si-months').value, 10) || 24));
+
+      const r = ratePct / 100;
+      let total = initial;
+      let invested = initial;
+
+      const labels = ['0'];
+      const seriesTotal = [initial];
+      const seriesInvested = [initial];
+      let html = '';
+
+      for (let m = 1; m <= months; m++) {
+        const interest = total * r;
+        total += interest + monthly;
+        invested += monthly;
+
+        labels.push(String(m));
+        seriesTotal.push(total);
+        seriesInvested.push(invested);
+
+        html += `
+          <tr>
+            <td>${m}m</td>
+            <td class="text-blue">${fmtMoney(invested)}</td>
+            <td class="text-warn">+${fmtMoney(interest)}</td>
+            <td class="text-green">${fmtMoney(total)}</td>
+          </tr>
+        `;
+      }
+
+      document.getElementById('kpi-si-invested').textContent = fmtMoney(invested);
+      document.getElementById('kpi-si-interest').textContent = `+${fmtMoney(total - invested)}`;
+      document.getElementById('kpi-si-total').textContent = fmtMoney(total);
+      document.getElementById('si-years-badge').textContent = `${(months / 12).toFixed(1)} Anos`;
+      document.getElementById('si-table-body').innerHTML = html;
+
+      lastGrowthData = { labels, seriesA: seriesTotal, seriesB: seriesInvested, mode: 'invest' };
+    }
+
+    // 3. GRÁFICOS NATIVOS EM CANVAS
+    function drawAllCharts() {
+      drawGrowthChart();
+      drawMartingaleChart();
+    }
+
+    function setupCanvas(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return null;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      return { ctx, w: rect.width, h: rect.height };
+    }
+
+    function getCssVar(name) {
+      return getComputedStyle(document.body).getPropertyValue(name).trim();
+    }
+
+    function drawGrowthChart() {
+      const setup = setupCanvas('canvas-growth');
+      if (!setup) return;
+      const { ctx, w, h } = setup;
+
+      const isBank = lastGrowthData.mode === 'bank';
+      document.getElementById('chart1-title').textContent = isBank
+        ? 'Curva: Exponencial vs. Linear'
+        : 'Curva: Total Acumulado vs. Guardado';
+      document.getElementById('chart1-badge').textContent = isBank ? 'Banca (U)' : 'Investimentos';
+      document.getElementById('chart1-legend').innerHTML = isBank
+        ? `<span><span class="legend-dot" style="background:var(--primary);"></span>Exponencial</span>
+           <span><span class="legend-dot" style="background:var(--secondary);"></span>Linear</span>`
+        : `<span><span class="legend-dot" style="background:var(--primary);"></span>Total com Juros</span>
+           <span><span class="legend-dot" style="background:var(--secondary);"></span>Total Guardado</span>`;
+
+      const { seriesA, seriesB } = lastGrowthData;
+      if (seriesA.length < 2) return;
+
+      const padL = 54, padR = 16, padT = 18, padB = 28;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      const minVal = Math.min(...seriesB);
+      const maxVal = Math.max(...seriesA) * 1.05;
+      const range = Math.max(0.01, maxVal - minVal);
+
+      const borderCol = getCssVar('--border');
+      const mutedCol = getCssVar('--text-muted');
+      const primCol = getCssVar('--primary');
+      const secCol = getCssVar('--secondary');
+
+      // Linhas de grade horizontais
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 1;
+      ctx.fillStyle = mutedCol;
+      ctx.font = '11px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+
+      for (let g = 0; g <= 3; g++) {
+        const ratio = g / 3;
+        const y = padT + plotH - ratio * plotH;
+        const val = minVal + ratio * range;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR, y);
+        ctx.stroke();
+        ctx.fillText(val >= 1000 ? (val / 1000).toFixed(1) + 'k' : val.toFixed(0), padL - 6, y);
+      }
+
+      function plotLine(arr, color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        arr.forEach((v, idx) => {
+          const x = padL + (idx / (arr.length - 1)) * plotW;
+          const y = padT + plotH - ((v - minVal) / range) * plotH;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+
+      plotLine(seriesB, secCol);
+      plotLine(seriesA, primCol);
+
+      // Eixo X início e fim
+      ctx.fillStyle = mutedCol;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText('Início', padL, h - 18);
+      ctx.fillText(isBank ? `Dia ${seriesA.length - 1}` : `Mês ${seriesA.length - 1}`, w - padR - 14, h - 18);
+    }
+
+    function drawMartingaleChart() {
+      const setup = setupCanvas('canvas-martingale');
+      if (!setup) return;
+      const { ctx, w, h } = setup;
+
+      const data = lastMgData;
+      if (data.length === 0) return;
+
+      const padL = 54, padR = 16, padT = 18, padB = 28;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      const maxVal = Math.max(lastMgBank, ...data.map(d => d.acc)) * 1.08;
+      const borderCol = getCssVar('--border');
+      const mutedCol = getCssVar('--text-muted');
+      const warnCol = getCssVar('--warn');
+      const dangerCol = getCssVar('--danger');
+
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 1;
+      ctx.fillStyle = mutedCol;
+      ctx.font = '11px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+
+      for (let g = 0; g <= 3; g++) {
+        const ratio = g / 3;
+        const y = padT + plotH - ratio * plotH;
+        const val = ratio * maxVal;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR, y);
+        ctx.stroke();
+        ctx.fillText(val < 1 ? val.toFixed(3) : val.toFixed(1), padL - 6, y);
+      }
+
+      // Linha de limite da banca
+      const bankY = padT + plotH - (lastMgBank / maxVal) * plotH;
+      ctx.strokeStyle = dangerCol;
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(padL, bankY);
+      ctx.lineTo(w - padR, bankY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Curva de drawdown acumulado
+      ctx.strokeStyle = warnCol;
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      data.forEach((d, idx) => {
+        const x = data.length === 1 ? padL + plotW / 2 : padL + (idx / (data.length - 1)) * plotW;
+        const y = padT + plotH - (d.acc / maxVal) * plotH;
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      ctx.fillStyle = mutedCol;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText('1L', padL, h - 18);
+      ctx.fillText(`${data[data.length - 1].step}L`, w - padR - 10, h - 18);
+    }
+
+    window.addEventListener('resize', drawAllCharts);
+
+    // Inicializa cálculos
+    runMartingale();
+    runBankSim();
+  </script>
+</body>
+</html>
